@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License Key Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Modern Dark Theme (Default) */
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --primary-light: #a78bfa;
+            --primary-bg: rgba(124, 58, 237, 0.1);
+            --success: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.1);
+            --warning: #f59e0b;
+            --warning-bg: rgba(245, 158, 11, 0.1);
+            --danger: #ef4444;
+            --danger-bg: rgba(239, 68, 68, 0.1);
+            --info: #3b82f6;
+            --info-bg: rgba(59, 130, 246, 0.1);
+            --dark: #1e1b4b;
+            --darker: #0f172a;
+            --darkest: #020617;
+            --light: #e2e8f0;
+            --lighter: #f1f5f9;
+            --lightest: #f8fafc;
+            
+            /* Dark Theme Variables */
+            --bg: #0f172a;
+            --bg-secondary: #1e1b4b;
+            --bg-tertiary: #312e81;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-heading: #f8fafc;
+            --border: #312e81;
+            --card-bg: #1e1b4b;
+            --card-header: #312e81;
+            --input-bg: #0f172a;
+            --input-border: #312e81;
+            --table-header: #1e1b4b;
+            --table-row-hover: #312e81;
+            --table-border: #312e81;
+            --shadow: rgba(0, 0, 0, 0.25);
+            --sidebar-bg: #0f172a;
+            --sidebar-active: #312e81;
+            --scrollbar-track: #1e1b4b;
+            --scrollbar-thumb: #4338ca;
+            --toast-bg: #1e1b4b;
+        }
+        
+        [data-theme="light"] {
+            --primary: #6d28d9;
+            --primary-dark: #5b21b6;
+            --primary-light: #8b5cf6;
+            --primary-bg: rgba(109, 40, 217, 0.1);
+            --bg: #f8fafc;
+            --bg-secondary: #f1f5f9;
+            --bg-tertiary: #e2e8f0;
+            --text: #334155;
+            --text-muted: #64748b;
+            --text-heading: #1e293b;
+            --border: #cbd5e1;
+            --card-bg: #ffffff;
+            --card-header: #f1f5f9;
+            --input-bg: #ffffff;
+            --input-border: #cbd5e1;
+            --table-header: #f1f5f9;
+            --table-row-hover: #f8fafc;
+            --table-border: #e2e8f0;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --sidebar-bg: #4338ca;
+            --sidebar-active: #6d28d9;
+            --scrollbar-track: #f1f5f9;
+            --scrollbar-thumb: #cbd5e1;
+            --toast-bg: #ffffff;
+        }
+        
+        [data-theme="midnight"] {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --primary-light: #a78bfa;
+            --primary-bg: rgba(139, 92, 246, 0.1);
+            --bg: #09090b;
+            --bg-secondary: #18181b;
+            --bg-tertiary: #27272a;
+            --text: #e4e4e7;
+            --text-muted: #a1a1aa;
+            --text-heading: #fafafa;
+            --border: #27272a;
+            --card-bg: #18181b;
+            --card-header: #27272a;
+            --input-bg: #09090b;
+            --input-border: #27272a;
+            --table-header: #27272a;
+            --table-row-hover: #18181b;
+            --table-border: #27272a;
+            --shadow: rgba(0, 0, 0, 0.35);
+            --sidebar-bg: #09090b;
+            --sidebar-active: #27272a;
+            --scrollbar-track: #18181b;
+            --scrollbar-thumb: #3f3f46;
+            --toast-bg: #18181b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+        
+        /* Login overlay */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .login-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 8px 16px var(--shadow);
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .login-header h2 {
+            color: var(--text-heading);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .login-form .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .login-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-size: 0.875rem;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--input-border);
+            background-color: var(--input-bg);
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .login-form input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-bg);
+        }
+        
+        .login-form button {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--primary);
+            color: white;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .login-form button:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .login-error {
+            color: var(--danger);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            text-align: center;
+            display: none;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 8px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .sidebar-collapsed {
+            width: 80px;
+        }
+        
+        .sidebar-collapsed .sidebar-logo span,
+        .sidebar-collapsed .sidebar-menu-item span {
+            display: none;
+        }
+        
+        .sidebar-header {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .sidebar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .sidebar-toggle {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 1.2rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-toggle:hover {
+            background-color: var(--primary-bg);
+            color: var(--primary);
+        }
+        
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+        
+        .sidebar-menu-item {
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-radius: 0 20px 20px 0;
+            margin: 8px 0;
+            margin-right: 16px;
+            font-weight: 500;
+        }
+        
+        .sidebar-menu-item:hover, .sidebar-menu-item.active {
+            background-color: var(--primary-bg);
+            color: var(--primary);
+        }
+        
+        .sidebar-menu-item.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .sidebar-menu-item i {
+            width: 24px;
+            height: 24px;
+            text-align: center;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        .main-content-expanded {
+            margin-left: 80px;
+        }
+        
+        .sidebar-collapsed .sidebar {
+            width: 70px;
+        }
+        
+        .sidebar-collapsed .sidebar-logo span, 
+        .sidebar-collapsed .sidebar-menu-item span {
+            display: none;
+        }
+        
+        .sidebar-collapsed .main-content {
+            margin-left: 70px;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .theme-switcher {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--bg-secondary);
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+        
+        .theme-option {
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-option.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Cards */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px var(--shadow);
+            margin-bottom: 25px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px var(--shadow);
+        }
+        
+        .card-header {
+            background-color: var(--card-header);
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-heading);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        /* Forms */
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #0ca678;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #e11d48;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #d97706;
+        }
+        
+        .btn-info {
+            background-color: var(--info);
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background-color: #2563eb;
+        }
+        
+        .btn-secondary {
+            background-color: var(--bg-secondary);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover {
+            background-color: var(--card-header);
+        }
+        
+        /* Inline action buttons (table) */
+        .action-btn {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-secondary);
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 2px;
+            color: var(--text);
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+        .action-btn:hover {
+            background-color: var(--card-header);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .action-btn.btn-active { background-color: rgba(16,185,129,0.15); color: var(--success); border-color: var(--success); }
+        .action-btn.btn-active:hover { background-color: var(--success-bg); }
+        .action-btn.btn-banned { background-color: rgba(239,68,68,0.15); color: var(--danger); border-color: var(--danger); }
+        .action-btn.btn-banned:hover { background-color: var(--danger-bg); }
+        .action-btn.btn-blocked { background-color: rgba(245,158,11,0.15); color: var(--warning); border-color: var(--warning); }
+        .action-btn.btn-blocked:hover { background-color: var(--warning-bg); }
+        .action-btn.btn-expire { background-color: rgba(107,114,128,0.15); color: #6b7280; border-color: #6b7280; }
+        .action-btn.btn-expire:hover { background-color: rgba(107,114,128,0.25); }
+        .action-btn.btn-renew { background-color: rgba(59,130,246,0.15); color: var(--info); border-color: var(--info); }
+        .action-btn.btn-renew:hover { background-color: var(--info-bg); }
+        .action-btn.btn-delete { background-color: rgba(239,68,68,0.15); color: var(--danger); border-color: var(--danger); }
+        .action-btn.btn-delete:hover { background-color: var(--danger-bg); }
+        
+        /* Toast notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 10000;
+        }
+        .toast {
+            background-color: var(--toast-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 16px var(--shadow);
+            padding: 10px 14px;
+            border-radius: 8px;
+            min-width: 220px;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .toast-success { border-left: 4px solid var(--success); }
+        .toast-danger { border-left: 4px solid var(--danger); }
+        .toast-info { border-left: 4px solid var(--info); }
+        .toast-warning { border-left: 4px solid var(--warning); }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+        
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            color: var(--text);
+        }
+        
+        .table th {
+            background-color: var(--table-header);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-heading);
+            border-bottom: 1px solid var(--table-border);
+            position: sticky;
+            top: 0;
+        }
+        
+        .table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--table-border);
+            vertical-align: middle;
+        }
+        
+        .table tr:hover td {
+            background-color: var(--table-row-hover);
+        }
+        
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Status badges */
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .badge-success {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+        
+        .badge-danger {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+        
+        .badge-warning {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+        
+        .badge-info {
+            background-color: rgba(59, 130, 246, 0.2);
+            color: var(--info);
+        }
+        
+        /* Filters and actions */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: flex-end;
+        }
+
+        /* Pagination */
+        .pagination-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+            gap: 10px;
+        }
+        .pagination-controls {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .page-btn {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-secondary);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .page-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 180px;
+            max-width: 300px;
+        }
+        
+        .actions-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        /* Analytics cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-heading);
+        }
+        
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar-logo span, 
+            .sidebar-menu-item span {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+            
+            .sidebar-toggle {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .form-group {
+                min-width: 100%;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .sidebar {
+                width: 0;
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.show {
+                width: 250px;
+                transform: translateX(0);
+            }
+            
+            .sidebar.show .sidebar-logo span, 
+            .sidebar.show .sidebar-menu-item span {
+                display: inline;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .mobile-toggle {
+                display: block !important;
+            }
+        }
+        
+        /* Utilities */
+        .d-flex {
+            display: flex;
+        }
+        
+        .align-center {
+            align-items: center;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .gap-10 {
+            gap: 10px;
+        }
+        
+        .gap-20 {
+            gap: 20px;
+        }
+        
+        .mb-10 {
+            margin-bottom: 10px;
+        }
+        
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        
+        .mt-20 {
+            margin-top: 20px;
+        }
+        
+        .w-100 {
+            width: 100%;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mobile-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Overlay (moved into body for valid markup) -->
+    <div id="login-overlay" class="login-overlay" style="display:none;">
+        <div class="login-card">
+            <div class="login-header">
+                <h2>Admin Login</h2>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div id="login-error" class="login-error"></div>
+                <button type="submit" class="btn-login">Login</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Toasts -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-key"></i>
+                <span>License Admin</span>
+            </div>
+            <button class="sidebar-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#dashboard" class="sidebar-menu-item active">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#keys" class="sidebar-menu-item">
+                <i class="fas fa-key"></i>
+                <span>License Keys</span>
+            </a>
+            <a href="#create" class="sidebar-menu-item">
+                <i class="fas fa-plus-circle"></i>
+                <span>Create Key</span>
+            </a>
+            <a href="#analytics" class="sidebar-menu-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#settings" class="sidebar-menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="admin-content" class="main-content" style="display: none;">
+        <!-- Header -->
+        <div class="header">
+            <button class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="page-title">License Key Management</h1>
+            <div class="header-actions">
+                <div class="user-info" style="margin-right: 15px; display: flex; align-items: center;">
+                    <span id="user-email" style="margin-right: 10px; color: var(--text-muted);"></span>
+                    <button id="logout-btn" class="btn btn-danger btn-sm">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+                <div class="theme-switcher">
+                    <div class="theme-option" data-theme="light">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="theme-option active" data-theme="dark">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="theme-option" data-theme="midnight">
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Stats -->
+        <div class="stats-grid" id="dashboard">
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: rgba(16, 185, 129, 0.2); color: var(--success);">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-value" id="stat-active">0</div>
+                <div class="stat-label">Active Keys</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: rgba(239, 68, 68, 0.2); color: var(--danger);">
+                    <i class="fas fa-ban"></i>
+                </div>
+                <div class="stat-value" id="stat-banned">0</div>
+                <div class="stat-label">Banned Keys</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: rgba(245, 158, 11, 0.2); color: var(--warning);">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="stat-value" id="stat-blocked">0</div>
+                <div class="stat-label">Blocked Keys</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: rgba(107, 114, 128, 0.2); color: var(--text-muted);">
+                    <i class="fas fa-calendar-times"></i>
+                </div>
+                <div class="stat-value" id="stat-expired">0</div>
+                <div class="stat-label">Expired Keys</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: rgba(59, 130, 246, 0.2); color: var(--info);">
+                    <i class="fas fa-key"></i>
+                </div>
+                <div class="stat-value" id="stat-total">0</div>
+                <div class="stat-label">Total Keys</div>
+            </div>
+        </div>
+        
+        <!-- Create Key Section -->
+        <div class="card" id="create">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-plus-circle"></i>
+                    Create New License Key
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="customer-name">Customer Name</label>
+                        <input type="text" id="customer-name" class="form-control" placeholder="Enter customer name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="customer-email">Customer Email</label>
+                        <input type="email" id="customer-email" class="form-control" placeholder="Enter customer email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="expiry-date">Expiry Date</label>
+                        <input type="date" id="expiry-date" class="form-control" required>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="createKey()">
+                    <i class="fas fa-key"></i>
+                    Generate License Key
+                </button>
+            </div>
+        </div>
+        
+        <!-- Keys List -->
+        <div class="card" id="keys">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-list"></i>
+                    License Keys
+                </h2>
+                <button id="controls-refresh" class="btn btn-primary btn-sm">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh
+                </button>
+                <button id="export-csv" class="btn btn-secondary btn-sm" style="margin-left:8px;">
+                    <i class="fas fa-file-csv"></i>
+                    Export CSV
+                </button>
+            </div>
+            <div class="card-body">
+                <!-- Filters -->
+                <div class="filters">
+                    <div class="filter-group">
+                        <label class="form-label" for="renew-days">Renew Duration (days)</label>
+                        <input type="number" id="renew-days" class="form-control" placeholder="30" min="1">
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label" for="renew-preset">Renew Preset</label>
+                        <select id="renew-preset" class="form-control">
+                            <option value="">Select preset</option>
+                            <option value="30">1M</option>
+                            <option value="90">3M</option>
+                            <option value="180">6M</option>
+                            <option value="270">9M</option>
+                            <option value="365">1Y</option>
+                        </select>
+                    </div>
+                    <div class="filter-group" style="flex:2;">
+                        <label class="form-label" for="search-input">Search</label>
+                        <input type="text" id="search-input" class="form-control" placeholder="Search by key, customer, email">
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label" for="status-filter">Status Filter</label>
+                        <select id="status-filter" class="form-control">
+                            <option value="all">All</option>
+                            <option value="active">Active</option>
+                            <option value="banned">Banned</option>
+                            <option value="blocked">Blocked</option>
+                            <option value="expired">Expired</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label" for="expiring-days">Expiring within (days)</label>
+                        <input type="number" id="expiring-days" class="form-control" placeholder="0" min="0">
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label" for="page-size">Page Size</label>
+                        <select id="page-size" class="form-control">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                    <div class="filter-group" style="flex:2; max-width: 420px;">
+                        <label class="form-label" for="views-select">Saved Views</label>
+                        <div class="d-flex gap-10">
+                            <select id="views-select" class="form-control" style="flex:1">
+                                <option value="">Select a view</option>
+                            </select>
+                            <input type="text" id="view-name" class="form-control" placeholder="View name" style="flex:1">
+                            <button id="save-view" class="btn btn-secondary">Save</button>
+                            <button id="delete-view" class="btn btn-danger">Delete</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bulk actions -->
+                <div class="actions-group mb-20">
+                    <h3 class="mb-10">Bulk Actions</h3>
+                    <div class="d-flex gap-10 flex-wrap">
+                        <button id="bulk-unban" class="btn btn-success btn-sm">
+                            <i class="fas fa-check-circle"></i> Unban
+                        </button>
+                        <button id="bulk-ban" class="btn btn-danger btn-sm">
+                            <i class="fas fa-ban"></i> Ban
+                        </button>
+                        <button id="bulk-block" class="btn btn-warning btn-sm">
+                            <i class="fas fa-lock"></i> Block
+                        </button>
+                        <button id="bulk-expire" class="btn btn-sm" style="background-color: #6b7280; color: white;">
+                            <i class="fas fa-calendar-times"></i> Expire
+                        </button>
+                        <select id="bulk-renew-select" class="form-control" style="max-width:140px;">
+                            <option value="30">Renew 1M</option>
+                            <option value="90">Renew 3M</option>
+                            <option value="180">Renew 6M</option>
+                            <option value="270">Renew 9M</option>
+                            <option value="365">Renew 1Y</option>
+                        </select>
+                        <button id="bulk-renew" class="btn btn-info btn-sm">
+                            <i class="fas fa-sync-alt"></i> Apply Renew
+                        </button>
+                        <button id="bulk-notify" class="btn btn-primary btn-sm">
+                            <i class="fas fa-bell"></i> Notify Ending Soon
+                        </button>
+                    </div>
+                    <div class="d-flex gap-10 mt-20">
+                        <input type="text" id="bulk-custom-message" class="form-control" placeholder="Custom message">
+                        <button id="bulk-send-custom" class="btn btn-primary btn-sm">
+                            <i class="fas fa-paper-plane"></i> Send Custom
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Keys Table -->
+                <div class="table-responsive">
+                    <table id="keys-table" class="table">
+                        <thead>
+                            <tr>
+                                <th style="width:48px;">
+                                    <input type="checkbox" id="select-all" title="Select all">
+                                </th>
+                                <th class="sortable" data-col="key">Key</th>
+                                <th class="sortable" data-col="customer">Customer</th>
+                                <th class="sortable" data-col="email">Email</th>
+                                <th class="sortable" data-col="status">Status</th>
+                                <th class="sortable" data-col="expiry">Expiry</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="keys-body">
+                            <!-- Keys will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination-bar">
+                    <div id="pagination-info" class="text-muted"></div>
+                    <div class="pagination-controls" id="pagination-controls"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="card" id="settings" style="display:none;">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="settings-theme">Theme</label>
+                        <select id="settings-theme" class="form-control">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="midnight">Midnight</option>
+                        </select>
+                        <small class="form-text">Applies to the admin panel UI.</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="settings-auto-expiry">Auto Expiry</label>
+                        <div>
+                            <input type="checkbox" id="settings-auto-expiry"> Enable automatic expiry enforcement
+                        </div>
+                        <small class="form-text">If enabled, expired keys are auto-marked as expired.</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="settings-default-renew">Default Renew Days</label>
+                        <input type="number" id="settings-default-renew" class="form-control" placeholder="30" min="1">
+                        <small class="form-text">Used as default when renewing keys.</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Column Visibility</label>
+                        <div class="d-flex gap-10 flex-wrap">
+                            <label><input type="checkbox" id="col-toggle-key" checked> Key</label>
+                            <label><input type="checkbox" id="col-toggle-customer" checked> Customer</label>
+                            <label><input type="checkbox" id="col-toggle-email" checked> Email</label>
+                            <label><input type="checkbox" id="col-toggle-status" checked> Status</label>
+                            <label><input type="checkbox" id="col-toggle-expiry" checked> Expiry</label>
+                            <label><input type="checkbox" id="col-toggle-actions" checked> Actions</label>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Export Keys (JSON)</label>
+                        <button id="settings-export-json" class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Export JSON
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Import Keys (JSON)</label>
+                        <input type="file" id="settings-import-file" accept="application/json" class="form-control">
+                        <button id="settings-import-json" class="btn btn-primary" style="margin-top:8px;">
+                            <i class="fas fa-upload"></i> Import JSON
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Import Keys (CSV)</label>
+                        <input type="file" id="settings-import-csv-file" accept="text/csv" class="form-control">
+                        <small class="form-text">Headers: Key,Customer,Email,Status,Expiry</small>
+                        <button id="settings-import-csv" class="btn btn-primary" style="margin-top:8px;">
+                            <i class="fas fa-upload"></i> Import CSV
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div class="card" id="analytics" style="display:none;">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-chart-bar"></i>
+                    Analytics
+                </h2>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Basic analytics overview.</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Keys</div>
+                        <div class="stat-value" id="analytics-total">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Active</div>
+                        <div class="stat-value" id="analytics-active">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Banned</div>
+                        <div class="stat-value" id="analytics-banned">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Blocked</div>
+                        <div class="stat-value" id="analytics-blocked">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Expired</div>
+                        <div class="stat-value" id="analytics-expired">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript for sidebar toggle -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sidebar toggle
+            const sidebarToggle = document.querySelector('.sidebar-toggle');
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const body = document.body;
+            
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', function() {
+                    body.classList.toggle('sidebar-collapsed');
+                });
+            }
+            
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', function() {
+                    document.querySelector('.sidebar').classList.toggle('show');
+                });
+            }
+            
+            // Theme switcher
+            const themeOptions = document.querySelectorAll('.theme-option');
+            themeOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const theme = this.getAttribute('data-theme');
+                    document.documentElement.setAttribute('data-theme', theme);
+                    
+                    // Update active state
+                    themeOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Save to localStorage
+                    try {
+                        localStorage.setItem('admin-theme', theme);
+                    } catch (e) {
+                        console.error('Could not save theme preference', e);
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp, getApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getDatabase, ref, set, get, update, remove, push } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyCt2oEmJIvovlTBauKdOvU5yOKeI5akejk",
+            authDomain: "ayaan-b2447.firebaseapp.com",
+            databaseURL: "https://ayaan-b2447-default-rtdb.firebaseio.com",
+            projectId: "ayaan-b2447",
+            storageBucket: "ayaan-b2447.firebasestorage.app",
+            messagingSenderId: "889637045136",
+            appId: "1:889637045136:web:21e39bea528ee71eb6a915",
+            measurementId: "G-NTKEV6EWXK"
+        };
+
+        // Initialize Firebase
+        window.firebaseApp = initializeApp(firebaseConfig);
+        window.firebaseDatabase = getDatabase(window.firebaseApp);
+        window.firebaseAuth = getAuth(window.firebaseApp);
+
+        // Authentication state listener
+        onAuthStateChanged(window.firebaseAuth, (user) => {
+            const loginOverlay = document.getElementById('login-overlay');
+            const adminContent = document.getElementById('admin-content');
+            const userEmail = document.getElementById('user-email');
+            
+            if (user) {
+                // User is signed in
+                console.log('User is signed in:', user.email);
+                if (loginOverlay) loginOverlay.style.display = 'none';
+                if (adminContent) adminContent.style.display = 'block';
+                if (userEmail) userEmail.textContent = user.email;
+                
+                // Initialize admin functionality after authentication
+                initializeAdminFunctionality();
+            } else {
+                // User is signed out
+                console.log('User is signed out');
+                if (loginOverlay) loginOverlay.style.display = 'flex';
+                if (adminContent) adminContent.style.display = 'none';
+            }
+        });
+
+        // Login form handler
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const email = document.getElementById('email').value;
+                    const password = document.getElementById('password').value;
+                    const errorMessage = document.getElementById('login-error');
+                    
+                    signInWithEmailAndPassword(window.firebaseAuth, email, password)
+                        .then((userCredential) => {
+                            // Signed in successfully
+                            console.log('Login successful');
+                            if (errorMessage) errorMessage.style.display = 'none';
+                        })
+                        .catch((error) => {
+                            // Handle errors
+                            console.error('Login error:', error.code, error.message);
+                            if (errorMessage) {
+                                errorMessage.textContent = 'Invalid email or password';
+                                errorMessage.style.display = 'block';
+                            }
+                        });
+                });
+            }
+            
+            // Logout button handler
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    signOut(window.firebaseAuth).then(() => {
+                        console.log('Logout successful');
+                    }).catch((error) => {
+                        console.error('Logout error:', error);
+                    });
+                });
+            }
+        });
+
+        // Initialize admin functionality
+        function initializeAdminFunctionality() {
+            // Initialize admin features after auth
+            if (window.loadKeys) {
+                window.loadKeys();
+            }
+            if (window.setupRouting) {
+                window.setupRouting();
+            }
+        }
+
+        // Removed duplicate placeholder loadKeys; rendering version is defined below
+
+        // Your other existing functions...
+    </script>
+
+    <script type="module">
+        import { ref, set, get, update, remove, push } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+        
+        // Theme initialization
+        const THEME_KEY = 'admin-theme';
+        const themeSelect = document.getElementById('theme-select');
+        function applyTheme(theme) {
+            const t = theme || 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+            if (themeSelect) themeSelect.value = t;
+            try { localStorage.setItem(THEME_KEY, t); } catch {}
+        }
+        try {
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            applyTheme(savedTheme || 'dark');
+        } catch { applyTheme('dark'); }
+        if (themeSelect) {
+            themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+        }
+
+        // Use global Firebase instances
+        const app = window.firebaseApp;
+        const database = window.firebaseDatabase;
+        const auth = window.firebaseAuth;
+
+        // DOM Elements
+        const keysBody = document.getElementById('keys-body');
+        const searchInput = document.getElementById('search-input');
+        const refreshBtn = document.getElementById('controls-refresh');
+        const renewDaysInput = document.getElementById('renew-days');
+        const renewPresetSelect = document.getElementById('renew-preset');
+        const statusFilterSelect = document.getElementById('status-filter');
+        const expiringDaysInput = document.getElementById('expiring-days');
+        const selectAllCheckbox = document.getElementById('select-all');
+        const bulkBanBtn = document.getElementById('bulk-ban');
+        const bulkBlockBtn = document.getElementById('bulk-block');
+        const bulkUnbanBtn = document.getElementById('bulk-unban');
+        const bulkExpireBtn = document.getElementById('bulk-expire');
+        const bulkRenewSelect = document.getElementById('bulk-renew-select');
+        const bulkRenewBtn = document.getElementById('bulk-renew');
+        const bulkNotifyBtn = document.getElementById('bulk-notify');
+        const bulkCustomMsgInput = document.getElementById('bulk-custom-message');
+        const bulkSendCustomBtn = document.getElementById('bulk-send-custom');
+        const exportCsvBtn = document.getElementById('export-csv');
+        const settingsThemeSelect = document.getElementById('settings-theme');
+        const settingsAutoExpiryCheckbox = document.getElementById('settings-auto-expiry');
+        const settingsDefaultRenewInput = document.getElementById('settings-default-renew');
+        const settingsExportJsonBtn = document.getElementById('settings-export-json');
+        const settingsImportFileInput = document.getElementById('settings-import-file');
+        const settingsImportJsonBtn = document.getElementById('settings-import-json');
+        // Pagination & Views & Column toggles refs
+        const pageSizeSelect = document.getElementById('page-size');
+        const paginationInfo = document.getElementById('pagination-info');
+        const paginationControls = document.getElementById('pagination-controls');
+        const viewsSelect = document.getElementById('views-select');
+        const viewNameInput = document.getElementById('view-name');
+        const saveViewBtn = document.getElementById('save-view');
+        const deleteViewBtn = document.getElementById('delete-view');
+        const colToggleKey = document.getElementById('col-toggle-key');
+        const colToggleCustomer = document.getElementById('col-toggle-customer');
+        const colToggleEmail = document.getElementById('col-toggle-email');
+        const colToggleStatus = document.getElementById('col-toggle-status');
+        const colToggleExpiry = document.getElementById('col-toggle-expiry');
+        const colToggleActions = document.getElementById('col-toggle-actions');
+        const settingsImportCsvFileInput = document.getElementById('settings-import-csv-file');
+        const settingsImportCsvBtn = document.getElementById('settings-import-csv');
+        let allKeys = {};
+        const selectedKeys = new Set();
+        let sortColumn = 'created';
+        let sortDir = 'desc';
+        let currentPage = 1;
+        let pageSize = (()=>{ try { const s = localStorage.getItem('pageSize'); return s ? parseInt(s) : 10; } catch { return 10; } })();
+
+        // Routing setup
+        window.setupRouting = function() {
+            const sections = ['dashboard','keys','create','settings','analytics'];
+            function showSection(id) {
+                sections.forEach(s => {
+                    const el = document.getElementById(s);
+                    if (!el) return;
+                    el.style.display = s === id ? 'block' : 'none';
+                });
+                document.querySelectorAll('.sidebar-menu-item').forEach(a => {
+                    const h = (a.getAttribute('href')||'').replace('#','');
+                    a.classList.toggle('active', h === id);
+                });
+            }
+            function showSectionFromHash() {
+                const h = (location.hash || '#dashboard').replace('#','');
+                const valid = ['dashboard','keys','create','settings','analytics'];
+                showSection(valid.includes(h) ? h : 'dashboard');
+            }
+            document.querySelectorAll('.sidebar-menu-item').forEach(a => {
+                a.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const h = (a.getAttribute('href')||'#dashboard');
+                    history.replaceState(null,'',h);
+                    showSectionFromHash();
+                });
+            });
+            window.addEventListener('hashchange', showSectionFromHash);
+            showSectionFromHash();
+            // Apply settings defaults
+            try {
+                const theme = localStorage.getItem('admin-theme');
+                if (settingsThemeSelect && theme) settingsThemeSelect.value = theme;
+                const autoExp = localStorage.getItem('autoExpiryEnabled');
+                if (settingsAutoExpiryCheckbox) settingsAutoExpiryCheckbox.checked = autoExp !== 'false';
+                const defRenew = localStorage.getItem('defaultRenewDays');
+                if (settingsDefaultRenewInput) settingsDefaultRenewInput.value = defRenew || '30';
+                if (renewDaysInput) renewDaysInput.value = (defRenew || '30');
+                const savedSize = localStorage.getItem('pageSize');
+                if (pageSizeSelect && savedSize) pageSizeSelect.value = savedSize;
+            } catch {}
+        }
+
+        // Load Keys on Page Load
+        if (window.loadKeys) {
+            window.loadKeys();
+        }
+
+        // Generate Random Key
+        function generateKey() {
+            return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+        }
+
+        // Create Key Function
+        window.createKey = function() {
+            const customerName = document.getElementById('customer-name').value;
+            const customerEmail = document.getElementById('customer-email').value;
+            const expiryDate = document.getElementById('expiry-date').value;
+            if (!customerName || !customerEmail || !expiryDate) {
+                alert('Please fill all fields');
+                return;
+            }
+            const key = generateKey();
+            const keyData = {
+                customer: customerName,
+                email: customerEmail,
+                status: 'active',
+                expiry: new Date(expiryDate).toISOString(),
+                created: new Date().toISOString()
+            };
+            set(ref(database, 'keys/' + key), keyData)
+                .then(() => {
+                    alert('Key created: ' + key);
+                    document.getElementById('customer-name').value = '';
+                    document.getElementById('customer-email').value = '';
+                    document.getElementById('expiry-date').value = '';
+                    loadKeys();
+                })
+                .catch((error) => {
+                    alert('Error: ' + error.message);
+                });
+        };
+
+        // Render Keys (filtering, sorting, pagination, column visibility)
+        function renderKeys() {
+            const q = (searchInput?.value || '').trim().toLowerCase();
+            keysBody.innerHTML = '';
+            const now = new Date();
+            const statusFilter = (statusFilterSelect?.value || 'all').toLowerCase();
+            const expDaysVal = parseInt(expiringDaysInput?.value);
+            const expDays = isNaN(expDaysVal) ? 0 : Math.max(0, expDaysVal);
+
+            // Sort keys based on current sort
+            const allKeyIds = Object.keys(allKeys).sort((a,b) => {
+                const A = allKeys[a]||{}; const B = allKeys[b]||{};
+                let va = '', vb = '';
+                switch (sortColumn) {
+                    case 'key': va = a; vb = b; break;
+                    case 'customer': va = A.customer||''; vb = B.customer||''; break;
+                    case 'email': va = A.email||''; vb = B.email||''; break;
+                    case 'status': va = (A.status||''); vb = (B.status||''); break;
+                    case 'expiry':
+                        va = A.expiry ? new Date(A.expiry).getTime() : 0;
+                        vb = B.expiry ? new Date(B.expiry).getTime() : 0;
+                        break;
+                    default:
+                        va = A.created ? new Date(A.created).getTime() : 0;
+                        vb = B.created ? new Date(B.created).getTime() : 0;
+                }
+                const comp = (typeof va === 'number' && typeof vb === 'number') ? (va - vb) : (String(va).localeCompare(String(vb)));
+                return sortDir === 'asc' ? comp : -comp;
+            });
+
+            // Filter keys according to search/status/expiring
+            const filteredKeys = allKeyIds.filter(key => {
+                const data = allKeys[key] || {};
+                const haystack = [key, data.customer||'', data.email||''].join(' ').toLowerCase();
+                if (q && !haystack.includes(q)) return false;
+                const expiryDate = data.expiry ? new Date(data.expiry) : null;
+                const isExpired = expiryDate && !isNaN(expiryDate) && expiryDate < now;
+                const statusVal = (data.status||'').toLowerCase();
+                if (statusFilter !== 'all') {
+                    if (statusFilter === 'expired') {
+                        if (!isExpired && statusVal !== 'expired') return false;
+                    } else if (statusVal !== statusFilter) {
+                        return false;
+                    }
+                }
+                if (expDays > 0 && expiryDate && !isExpired) {
+                    const diffMs = expiryDate.getTime() - now.getTime();
+                    const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+                    if (diffDays > expDays) return false;
+                }
+                return true;
+            });
+
+            // Pagination calculations
+            const total = filteredKeys.length;
+            const size = pageSizeSelect ? parseInt(pageSizeSelect.value) || pageSize : pageSize;
+            pageSize = size;
+            const totalPages = Math.max(1, Math.ceil(total / size));
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+            const startIdx = (currentPage - 1) * size;
+            const endIdx = Math.min(total, startIdx + size);
+            const pageKeys = filteredKeys.slice(startIdx, endIdx);
+
+            // Render rows
+            pageKeys.forEach(key => {
+                const data = allKeys[key] || {};
+                const expiryStr = data.expiry ? new Date(data.expiry).toLocaleDateString() : '-';
+                const row = document.createElement('tr');
+                row.setAttribute('data-row-key', key);
+                row.innerHTML = `
+                    <td>
+                        <input type="checkbox" class="row-select" data-key="${key}" ${selectedKeys.has(key) ? 'checked' : ''}>
+                    </td>
+                    <td class="col-key">${key}</td>
+                    <td class="col-customer">${data.customer || ''}</td>
+                    <td class="col-email">${data.email || ''}</td>
+                    <td class="col-status">${data.status || ''}</td>
+                    <td class="col-expiry">${expiryStr}</td>
+                    <td class="col-actions">
+                        <button class="action-btn" onclick="startEditRow('${key}')">Edit</button>
+                        <button class="action-btn btn-active" onclick="updateStatus('${key}', 'active')">Unban</button>
+                        <button class="action-btn btn-banned" onclick="updateStatus('${key}', 'banned')">Ban</button>
+                        <button class="action-btn btn-blocked" onclick="updateStatus('${key}', 'blocked')">Block</button>
+                        <button class="action-btn btn-expire" onclick="expireKey('${key}')">Expire</button>
+                        <select id="renew-select-${key}" style="width:120px;">
+                            <option value="30">1M</option>
+                            <option value="90">3M</option>
+                            <option value="180">6M</option>
+                            <option value="270">9M</option>
+                            <option value="365">1Y</option>
+                        </select>
+                        <button class="action-btn btn-renew" onclick="renewKey('${key}')">Renew</button>
+                        <button class="action-btn" onclick="copyKey('${key}')">Copy</button>
+                        <button class="action-btn" onclick="notifyEndingSoon('${key}')">Notify Ending Soon</button>
+                        <button class="action-btn" onclick="notifyCustom('${key}')">Send Custom</button>
+                        <button class="action-btn btn-delete" onclick="deleteKey('${key}')">Delete</button>
+                    </td>
+                `;
+                keysBody.appendChild(row);
+            });
+
+            // Selection checkbox syncing
+            keysBody.querySelectorAll('input.row-select').forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    const k = e.target.getAttribute('data-key');
+                    if (e.target.checked) selectedKeys.add(k); else selectedKeys.delete(k);
+                    if (selectAllCheckbox) {
+                        const totalRows = keysBody.querySelectorAll('input.row-select').length;
+                        const selectedRows = keysBody.querySelectorAll('input.row-select:checked').length;
+                        selectAllCheckbox.checked = totalRows > 0 && selectedRows === totalRows;
+                    }
+                });
+            });
+
+            // Update pagination UI
+            if (paginationInfo) {
+                paginationInfo.textContent = total ? `Showing ${startIdx+1}–${endIdx} of ${total}` : 'No results';
+            }
+            if (paginationControls) {
+                paginationControls.innerHTML = '';
+                const prev = document.createElement('button'); prev.className = 'page-btn'; prev.textContent = 'Prev'; prev.disabled = currentPage <= 1;
+                const next = document.createElement('button'); next.className = 'page-btn'; next.textContent = 'Next'; next.disabled = currentPage >= totalPages;
+                prev.addEventListener('click', () => { if (currentPage > 1) { currentPage -= 1; renderKeys(); } });
+                next.addEventListener('click', () => { if (currentPage < totalPages) { currentPage += 1; renderKeys(); } });
+                paginationControls.appendChild(prev);
+                // Page numbers (compact)
+                const maxPagesToShow = 7;
+                const startPage = Math.max(1, currentPage - 3);
+                const endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
+                for (let p = startPage; p <= endPage; p++) {
+                    const btn = document.createElement('button'); btn.className = 'page-btn'; btn.textContent = String(p);
+                    if (p === currentPage) btn.classList.add('active');
+                    btn.addEventListener('click', () => { currentPage = p; renderKeys(); });
+                    paginationControls.appendChild(btn);
+                }
+                paginationControls.appendChild(next);
+            }
+
+            // Apply column visibility
+            applyColumnVisibility();
+        }
+
+        // Auto-expire enforcement
+        async function enforceAutoExpiry() {
+            const autoEnabled = (()=>{ try { return localStorage.getItem('autoExpiryEnabled') !== 'false'; } catch { return true; } })();
+            if (!autoEnabled) return;
+            const now = new Date();
+            const updates = [];
+            Object.keys(allKeys).forEach(k => {
+                const d = allKeys[k] || {};
+                const exp = d.expiry ? new Date(d.expiry) : null;
+                const isExpired = exp && !isNaN(exp) && exp < now;
+                if (isExpired && d.status !== 'expired') {
+                    allKeys[k].status = 'expired';
+                    updates.push(update(ref(database, 'keys/' + k), { status: 'expired' }));
+                }
+            });
+            if (updates.length) {
+                try { await Promise.allSettled(updates); } catch (e) { console.warn('Auto-expire updates error', e); }
+            }
+        }
+
+        // Load Keys and update analytics
+        window.loadKeys = async function() {
+            try {
+                const snapshot = await get(ref(database, 'keys/'));
+                allKeys = snapshot.exists() ? snapshot.val() : {};
+                await enforceAutoExpiry();
+                renderKeys();
+                updateAnalytics();
+            } catch (error) {
+                console.error('Error loading keys:', error);
+            }
+        }
+
+        // Update Analytics counters
+        function updateAnalytics() {
+            let total = 0, active = 0, banned = 0, blocked = 0, expired = 0;
+            const now = new Date();
+            Object.keys(allKeys).forEach(k => {
+                const d = allKeys[k] || {};
+                total += 1;
+                const status = d.status;
+                const expiry = d.expiry ? new Date(d.expiry) : null;
+                const isExpired = expiry && !isNaN(expiry) && expiry < now;
+                if (status === 'active' && !isExpired) active += 1;
+                else if (status === 'banned') banned += 1;
+                else if (status === 'blocked') blocked += 1;
+                else expired += 1;
+            });
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-active').textContent = active;
+            document.getElementById('stat-banned').textContent = banned;
+            document.getElementById('stat-blocked').textContent = blocked;
+            document.getElementById('stat-expired').textContent = expired;
+            // Also update Analytics section if present
+            const aTotal = document.getElementById('analytics-total');
+            if (aTotal) {
+                document.getElementById('analytics-total').textContent = total;
+                document.getElementById('analytics-active').textContent = active;
+                document.getElementById('analytics-banned').textContent = banned;
+                document.getElementById('analytics-blocked').textContent = blocked;
+                document.getElementById('analytics-expired').textContent = expired;
+            }
+        }
+
+        // Update Status Function
+        window.updateStatus = function(key, status) {
+            update(ref(database, 'keys/' + key), { status: status })
+                .then(() => {
+                    loadKeys();
+                })
+                .catch((error) => {
+                    alert('Error: ' + error.message);
+                });
+        };
+
+        // Expire Key Function
+        window.expireKey = function(key) {
+            const expiryDate = new Date();
+            expiryDate.setDate(expiryDate.getDate() - 1); // Set to past
+            update(ref(database, 'keys/' + key), { status: 'expired', expiry: expiryDate.toISOString() })
+                .then(() => {
+                    loadKeys();
+                })
+                .catch((error) => {
+                    alert('Error: ' + error.message);
+                });
+        };
+
+        // Renew Key Function
+        window.renewKey = function(key) {
+            const rowSelect = document.getElementById('renew-select-' + key);
+            const daysVal = parseInt((rowSelect && rowSelect.value) || renewDaysInput?.value);
+            const days = isNaN(daysVal) ? 30 : Math.max(1, daysVal);
+            const newExpiry = new Date();
+            newExpiry.setDate(newExpiry.getDate() + days);
+            update(ref(database, 'keys/' + key), { status: 'active', expiry: newExpiry.toISOString() })
+                .then(() => {
+                    loadKeys();
+                })
+                .catch((error) => {
+                    alert('Error: ' + error.message);
+                });
+        };
+
+        function sendNotification(key, type, message) {
+            const notifRef = ref(database, 'notifications/' + key);
+            return push(notifRef, {
+                type,
+                message,
+                createdAt: new Date().toISOString()
+            });
+        }
+
+        window.notifyEndingSoon = function(key) {
+            const data = allKeys[key] || {};
+            const expiryStr = data.expiry ? new Date(data.expiry).toLocaleDateString() : 'unknown';
+            const msg = `Your plan is going to end soon. Expiry: ${expiryStr}`;
+            sendNotification(key, 'expiry_warning', msg)
+                .then(() => alert('Notification sent'))
+                .catch((error) => alert('Error: ' + error.message));
+        };
+
+        window.notifyCustom = function(key) {
+            const msg = prompt('Type custom notification message');
+            if (!msg || !msg.trim()) {
+                return;
+            }
+            sendNotification(key, 'custom', msg.trim())
+                .then(() => alert('Notification sent'))
+                .catch((error) => alert('Error: ' + error.message));
+        };
+
+        // Controls events
+        if (searchInput) {
+            searchInput.addEventListener('input', renderKeys);
+        }
+        if (refreshBtn) {
+            refreshBtn.addEventListener('click', loadKeys);
+        }
+        if (exportCsvBtn) {
+            exportCsvBtn.addEventListener('click', exportCSV);
+        }
+        // Sorting handlers
+        document.querySelectorAll('#keys-table thead th.sortable').forEach(th => {
+            th.style.cursor = 'pointer';
+            th.addEventListener('click', () => {
+                const col = th.getAttribute('data-col');
+                if (sortColumn === col) { sortDir = (sortDir === 'asc' ? 'desc' : 'asc'); }
+                else { sortColumn = col; sortDir = 'asc'; }
+                renderKeys();
+            });
+        });
+
+        // Toast helper
+        window.showToast = function(message, type = 'info') {
+            let container = document.getElementById('toast-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toast-container';
+                container.className = 'toast-container';
+                document.body.appendChild(container);
+            }
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-5px)';
+                setTimeout(() => { try { container.removeChild(toast); } catch {} }, 300);
+            }, 2500);
+        };
+
+        // Copy key
+        window.copyKey = async function(key) {
+            try { await navigator.clipboard.writeText(key); showToast('Key copied', 'success'); }
+            catch { showToast('Copy failed', 'danger'); }
+        }
+
+        // Export CSV
+        function exportCSV() {
+            const headers = ['Key','Customer','Email','Status','Expiry','Created'];
+            const rows = [];
+            const q = (searchInput?.value || '').trim().toLowerCase();
+            const now = new Date();
+            Object.keys(allKeys).forEach(key => {
+                const data = allKeys[key]||{};
+                const haystack = [key, data.customer||'', data.email||''].join(' ').toLowerCase();
+                if (q && !haystack.includes(q)) return;
+                const expiryDate = data.expiry ? new Date(data.expiry) : null;
+                const isExpired = expiryDate && !isNaN(expiryDate) && expiryDate < now;
+                const statusVal = (data.status||'').toLowerCase();
+                const statusFilter = (statusFilterSelect?.value || 'all').toLowerCase();
+                if (statusFilter !== 'all') {
+                    if (statusFilter === 'expired') {
+                        if (!isExpired && statusVal !== 'expired') return;
+                    } else if (statusVal !== statusFilter) { return; }
+                }
+                rows.push([
+                    key,
+                    data.customer||'',
+                    data.email||'',
+                    data.status||'',
+                    data.expiry ? new Date(data.expiry).toISOString() : '',
+                    data.created ? new Date(data.created).toISOString() : ''
+                ]);
+            });
+            const csv = [headers.join(','), ...rows.map(r => r.map(v => '"'+String(v).replace(/"/g,'""')+'"').join(','))].join('\n');
+            const blob = new Blob([csv], {type:'text/csv'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'license_keys.csv'; a.click();
+            setTimeout(()=>URL.revokeObjectURL(url), 1000);
+        }
+
+        // Settings handlers
+        if (settingsThemeSelect) {
+            settingsThemeSelect.addEventListener('change', () => {
+                const t = settingsThemeSelect.value;
+                document.documentElement.setAttribute('data-theme', t);
+                try { localStorage.setItem('admin-theme', t); } catch {}
+            });
+        }
+        if (settingsAutoExpiryCheckbox) {
+            settingsAutoExpiryCheckbox.addEventListener('change', () => {
+                try { localStorage.setItem('autoExpiryEnabled', settingsAutoExpiryCheckbox.checked ? 'true' : 'false'); } catch {}
+            });
+        }
+        if (settingsDefaultRenewInput) {
+            settingsDefaultRenewInput.addEventListener('change', () => {
+                const v = settingsDefaultRenewInput.value || '30';
+                try { localStorage.setItem('defaultRenewDays', v); } catch {}
+                if (renewDaysInput) renewDaysInput.value = v;
+            });
+        }
+        if (settingsExportJsonBtn) {
+            settingsExportJsonBtn.addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify(allKeys, null, 2)], {type:'application/json'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = url; a.download = 'keys.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(url), 1000);
+            });
+        }
+        if (settingsImportJsonBtn) {
+            settingsImportJsonBtn.addEventListener('click', async () => {
+                const file = settingsImportFileInput?.files?.[0];
+                if (!file) return alert('Select a JSON file');
+                try {
+                    const text = await file.text();
+                    const obj = JSON.parse(text);
+                    if (typeof obj !== 'object' || Array.isArray(obj)) return alert('Invalid JSON structure');
+                    const updates = Object.keys(obj).map(k => set(ref(database, 'keys/'+k), obj[k]));
+                    await Promise.allSettled(updates);
+                    alert('Import complete');
+                    loadKeys();
+                } catch (e) {
+                    alert('Import failed: '+ e.message);
+                }
+            });
+        }
+        // CSV Import handler
+        if (settingsImportCsvBtn) {
+            settingsImportCsvBtn.addEventListener('click', async () => {
+                const file = settingsImportCsvFileInput?.files?.[0];
+                if (!file) return alert('Select a CSV file');
+                try {
+                    const text = await file.text();
+                    const rows = parseCSV(text);
+                    const header = rows.shift() || [];
+                    const cols = header.map(h => String(h).trim().toLowerCase());
+                    const idx = {
+                        key: cols.indexOf('key'),
+                        customer: cols.indexOf('customer'),
+                        email: cols.indexOf('email'),
+                        status: cols.indexOf('status'),
+                        expiry: cols.indexOf('expiry')
+                    };
+                    const updates = [];
+                    rows.forEach(r => {
+                        const k = r[idx.key]; if (!k) return;
+                        const data = {
+                            customer: r[idx.customer] || '',
+                            email: r[idx.email] || '',
+                            status: r[idx.status] || 'active',
+                            expiry: r[idx.expiry] ? new Date(r[idx.expiry]).toISOString() : '',
+                            created: new Date().toISOString()
+                        };
+                        updates.push(set(ref(database, 'keys/'+k), data));
+                    });
+                    await Promise.allSettled(updates);
+                    alert('CSV import complete');
+                    loadKeys();
+                } catch (e) {
+                    alert('CSV import failed: ' + e.message);
+                }
+            });
+        }
+        // Basic CSV parser (handles quoted values)
+        function parseCSV(text) {
+            const lines = text.split(/\r?\n/).filter(l => l.trim().length);
+            return lines.map(line => {
+                const out = [];
+                let cur = '';
+                let inQ = false;
+                for (let i=0;i<line.length;i++) {
+                    const ch = line[i];
+                    if (inQ) {
+                        if (ch === '"') {
+                            if (line[i+1] === '"') { cur += '"'; i++; }
+                            else { inQ = false; }
+                        } else { cur += ch; }
+                    } else {
+                        if (ch === '"') { inQ = true; }
+                        else if (ch === ',') { out.push(cur); cur = ''; }
+                        else { cur += ch; }
+                    }
+                }
+                out.push(cur);
+                return out;
+            });
+        }
+        if (statusFilterSelect) {
+            statusFilterSelect.addEventListener('change', renderKeys);
+        }
+        if (expiringDaysInput) {
+            expiringDaysInput.addEventListener('input', renderKeys);
+        }
+        // Page size change
+        if (pageSizeSelect) {
+            pageSizeSelect.addEventListener('change', () => {
+                const val = parseInt(pageSizeSelect.value);
+                pageSize = isNaN(val) ? 10 : val;
+                currentPage = 1;
+                try { localStorage.setItem('pageSize', String(pageSize)); } catch {}
+                renderKeys();
+            });
+        }
+        // Saved Views
+        function getSavedViews() {
+            try { return JSON.parse(localStorage.getItem('savedViews')||'{}'); } catch { return {}; }
+        }
+        function setSavedViews(obj) {
+            try { localStorage.setItem('savedViews', JSON.stringify(obj)); } catch {}
+        }
+        function refreshViewsSelect() {
+            if (!viewsSelect) return;
+            const views = getSavedViews();
+            viewsSelect.innerHTML = '';
+            const opt = document.createElement('option'); opt.value=''; opt.textContent='Select view'; viewsSelect.appendChild(opt);
+            Object.keys(views).forEach(name => {
+                const o = document.createElement('option'); o.value = name; o.textContent = name; viewsSelect.appendChild(o);
+            });
+        }
+        function saveCurrentView(name) {
+            const obj = getSavedViews();
+            obj[name] = {
+                q: searchInput?.value || '',
+                status: statusFilterSelect?.value || 'all',
+                expDays: expiringDaysInput?.value || '',
+                sortColumn,
+                sortDir
+            };
+            setSavedViews(obj);
+            refreshViewsSelect();
+        }
+        function applyView(name) {
+            const views = getSavedViews();
+            const v = views[name]; if (!v) return;
+            if (searchInput) searchInput.value = v.q || '';
+            if (statusFilterSelect) statusFilterSelect.value = v.status || 'all';
+            if (expiringDaysInput) expiringDaysInput.value = v.expDays || '';
+            sortColumn = v.sortColumn || 'created';
+            sortDir = v.sortDir || 'desc';
+            currentPage = 1;
+            renderKeys();
+        }
+        function deleteView(name) {
+            const views = getSavedViews();
+            delete views[name];
+            setSavedViews(views);
+            refreshViewsSelect();
+        }
+        if (saveViewBtn) {
+            saveViewBtn.addEventListener('click', () => {
+                const name = (viewNameInput?.value || '').trim();
+                if (!name) return alert('Enter a view name');
+                saveCurrentView(name);
+                alert('View saved');
+            });
+        }
+        if (deleteViewBtn) {
+            deleteViewBtn.addEventListener('click', () => {
+                const name = viewsSelect?.value || '';
+                if (!name) return alert('Select a view to delete');
+                deleteView(name);
+                alert('View deleted');
+            });
+        }
+        if (viewsSelect) {
+            viewsSelect.addEventListener('change', () => {
+                const name = viewsSelect.value;
+                if (name) applyView(name);
+            });
+            refreshViewsSelect();
+        }
+
+        // Column visibility
+        function applyColumnVisibility() {
+            const vis = getColumnVisibility();
+            // Header
+            const ths = document.querySelectorAll('#keys-table thead th');
+            // Index mapping: 0 select, 1 key, 2 customer, 3 email, 4 status, 5 expiry, 6 actions
+            if (ths[1]) ths[1].style.display = vis.key ? '' : 'none';
+            if (ths[2]) ths[2].style.display = vis.customer ? '' : 'none';
+            if (ths[3]) ths[3].style.display = vis.email ? '' : 'none';
+            if (ths[4]) ths[4].style.display = vis.status ? '' : 'none';
+            if (ths[5]) ths[5].style.display = vis.expiry ? '' : 'none';
+            if (ths[6]) ths[6].style.display = vis.actions ? '' : 'none';
+            // Body rows
+            keysBody.querySelectorAll('tr').forEach(tr => {
+                const tds = tr.querySelectorAll('td');
+                if (tds[1]) tds[1].style.display = vis.key ? '' : 'none';
+                if (tds[2]) tds[2].style.display = vis.customer ? '' : 'none';
+                if (tds[3]) tds[3].style.display = vis.email ? '' : 'none';
+                if (tds[4]) tds[4].style.display = vis.status ? '' : 'none';
+                if (tds[5]) tds[5].style.display = vis.expiry ? '' : 'none';
+                if (tds[6]) tds[6].style.display = vis.actions ? '' : 'none';
+            });
+        }
+        function getColumnVisibility() {
+            try { return JSON.parse(localStorage.getItem('columnVisibility')||'{"key":true,"customer":true,"email":true,"status":true,"expiry":true,"actions":true}'); } catch { return {key:true,customer:true,email:true,status:true,expiry:true,actions:true}; }
+        }
+        function setColumnVisibility(vis) {
+            try { localStorage.setItem('columnVisibility', JSON.stringify(vis)); } catch {}
+        }
+        function onColToggleChange() {
+            const vis = {
+                key: !!colToggleKey?.checked,
+                customer: !!colToggleCustomer?.checked,
+                email: !!colToggleEmail?.checked,
+                status: !!colToggleStatus?.checked,
+                expiry: !!colToggleExpiry?.checked,
+                actions: !!colToggleActions?.checked
+            };
+            setColumnVisibility(vis);
+            applyColumnVisibility();
+        }
+        [colToggleKey, colToggleCustomer, colToggleEmail, colToggleStatus, colToggleExpiry, colToggleActions].forEach(cb => {
+            if (cb) cb.addEventListener('change', onColToggleChange);
+        });
+        // Initialize column toggle states from storage
+        (function initColToggles(){
+            const vis = getColumnVisibility();
+            if (colToggleKey) colToggleKey.checked = !!vis.key;
+            if (colToggleCustomer) colToggleCustomer.checked = !!vis.customer;
+            if (colToggleEmail) colToggleEmail.checked = !!vis.email;
+            if (colToggleStatus) colToggleStatus.checked = !!vis.status;
+            if (colToggleExpiry) colToggleExpiry.checked = !!vis.expiry;
+            if (colToggleActions) colToggleActions.checked = !!vis.actions;
+        })();
+
+        // Inline editing for customer/email/status
+        window.startEditRow = function(key) {
+            const tr = keysBody.querySelector(`tr[data-row-key="${key}"]`);
+            if (!tr) return;
+            const data = allKeys[key] || {};
+            const customerTd = tr.querySelector('.col-customer');
+            const emailTd = tr.querySelector('.col-email');
+            const statusTd = tr.querySelector('.col-status');
+            const actionsTd = tr.querySelector('.col-actions');
+            if (!customerTd || !emailTd || !statusTd || !actionsTd) return;
+            customerTd.innerHTML = `<input type="text" id="edit-customer-${key}" class="form-control" value="${data.customer||''}">`;
+            emailTd.innerHTML = `<input type="email" id="edit-email-${key}" class="form-control" value="${data.email||''}">`;
+            statusTd.innerHTML = `
+                <select id="edit-status-${key}" class="form-control">
+                    <option value="active" ${data.status==='active'?'selected':''}>active</option>
+                    <option value="banned" ${data.status==='banned'?'selected':''}>banned</option>
+                    <option value="blocked" ${data.status==='blocked'?'selected':''}>blocked</option>
+                    <option value="expired" ${data.status==='expired'?'selected':''}>expired</option>
+                </select>`;
+            actionsTd.setAttribute('data-prev', actionsTd.innerHTML);
+            actionsTd.innerHTML = `
+                <button class="action-btn btn-primary" onclick="saveEditRow('${key}')">Save</button>
+                <button class="action-btn" onclick="cancelEditRow('${key}')">Cancel</button>
+            `;
+        }
+        window.cancelEditRow = function(key) {
+            const tr = keysBody.querySelector(`tr[data-row-key="${key}"]`);
+            if (!tr) return;
+            const actionsTd = tr.querySelector('.col-actions');
+            const prev = actionsTd?.getAttribute('data-prev');
+            if (prev) actionsTd.innerHTML = prev;
+            // Re-render to restore original cell contents
+            renderKeys();
+        }
+        window.saveEditRow = async function(key) {
+            const custEl = document.getElementById(`edit-customer-${key}`);
+            const emailEl = document.getElementById(`edit-email-${key}`);
+            const statusEl = document.getElementById(`edit-status-${key}`);
+            if (!custEl || !emailEl || !statusEl) return;
+            const payload = {
+                customer: custEl.value || '',
+                email: emailEl.value || '',
+                status: statusEl.value || 'active'
+            };
+            try {
+                await update(ref(database, 'keys/' + key), payload);
+                loadKeys();
+            } catch (e) {
+                alert('Save failed: ' + e.message);
+            }
+        }
+        if (renewPresetSelect && renewDaysInput) {
+            renewPresetSelect.addEventListener('change', () => {
+                const v = parseInt(renewPresetSelect.value);
+                if (!isNaN(v)) renewDaysInput.value = v;
+            });
+        }
+        if (selectAllCheckbox) {
+            selectAllCheckbox.addEventListener('change', (e) => {
+                const check = e.target.checked;
+                keysBody.querySelectorAll('input.row-select').forEach(cb => {
+                    cb.checked = check;
+                    const k = cb.getAttribute('data-key');
+                    if (check) selectedKeys.add(k); else selectedKeys.delete(k);
+                });
+            });
+        }
+
+        function getSelectedKeys() {
+            return Array.from(selectedKeys);
+        }
+
+        async function bulkUpdateStatus(status) {
+            const keys = getSelectedKeys();
+            if (!keys.length) return alert('Select at least one key');
+            await Promise.allSettled(keys.map(k => update(ref(database, 'keys/' + k), { status })));
+            loadKeys();
+        }
+
+        async function bulkExpire() {
+            const keys = getSelectedKeys();
+            if (!keys.length) return alert('Select at least one key');
+            const past = new Date(); past.setDate(past.getDate() - 1);
+            await Promise.allSettled(keys.map(k => update(ref(database, 'keys/' + k), { status: 'expired', expiry: past.toISOString() })));
+            loadKeys();
+        }
+
+        async function bulkRenew(days) {
+            const keys = getSelectedKeys();
+            if (!keys.length) return alert('Select at least one key');
+            const d = isNaN(parseInt(days)) ? 30 : Math.max(1, parseInt(days));
+            const exp = new Date(); exp.setDate(exp.getDate() + d);
+            await Promise.allSettled(keys.map(k => update(ref(database, 'keys/' + k), { status: 'active', expiry: exp.toISOString() })));
+            loadKeys();
+        }
+
+        async function bulkNotifyEndingSoon() {
+            const keys = getSelectedKeys();
+            if (!keys.length) return alert('Select at least one key');
+            await Promise.allSettled(keys.map(k => {
+                const data = allKeys[k] || {};
+                const expiryStr = data.expiry ? new Date(data.expiry).toLocaleDateString() : 'unknown';
+                const msg = `Your plan is going to end soon. Expiry: ${expiryStr}`;
+                return sendNotification(k, 'expiry_warning', msg);
+            }));
+            alert('Notifications sent');
+        }
+
+        async function bulkNotifyCustom(msg) {
+            const keys = getSelectedKeys();
+            if (!keys.length) return alert('Select at least one key');
+            const m = (msg || '').trim();
+            if (!m) return alert('Type a custom message first');
+            await Promise.allSettled(keys.map(k => sendNotification(k, 'custom', m)));
+            alert('Custom notifications sent');
+        }
+
+        if (bulkBanBtn) bulkBanBtn.addEventListener('click', () => bulkUpdateStatus('banned'));
+        if (bulkBlockBtn) bulkBlockBtn.addEventListener('click', () => bulkUpdateStatus('blocked'));
+        if (bulkUnbanBtn) bulkUnbanBtn.addEventListener('click', () => bulkUpdateStatus('active'));
+        if (bulkExpireBtn) bulkExpireBtn.addEventListener('click', bulkExpire);
+        if (bulkRenewBtn) bulkRenewBtn.addEventListener('click', () => bulkRenew(bulkRenewSelect?.value));
+        if (bulkNotifyBtn) bulkNotifyBtn.addEventListener('click', bulkNotifyEndingSoon);
+        if (bulkSendCustomBtn) bulkSendCustomBtn.addEventListener('click', () => bulkNotifyCustom(bulkCustomMsgInput?.value));
+
+        // Delete Key Function
+        window.deleteKey = function(key) {
+            if (confirm('Are you sure you want to delete this key?')) {
+                remove(ref(database, 'keys/' + key))
+                    .then(() => {
+                        loadKeys();
+                })
+                .catch((error) => {
+                    alert('Error: ' + error.message);
+                });
+            }
+        };
+    </script>
+</body>
+</html>
